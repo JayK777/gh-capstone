@@ -97,8 +97,24 @@ class SDLCOrchestrator:
 
     def _run_requirements(self) -> None:
         self.story = self._jira.get_story(self.config.jira_story_id)
+        questions = step1_requirements.generate_clarifying_questions(self.story)
+        if questions:
+            self._handle_clarifications(questions)
         content = step1_requirements.generate(self.story)
         write_doc(self.config.docs_root, "requirements.md", content)
+
+    def _handle_clarifications(self, questions: list[str]) -> None:
+        """Log or interactively present clarifying questions before writing requirements."""
+        if self.config.interactive:
+            print("\n── Clarifying Questions ──────────────────────────────────────")
+            for i, q in enumerate(questions, 1):
+                print(f"  Q{i}: {q}")
+            print("─────────────────────────────────────────────────────────────")
+            input("Review the questions above, then press Enter to continue...")
+        else:
+            log.info("Clarifying questions for %s:", self.config.jira_story_id)
+            for i, q in enumerate(questions, 1):
+                log.info("  Q%d: %s", i, q)
 
     def _run_architecture(self) -> None:
         reqs = read_doc(self.config.docs_root, "requirements.md")
