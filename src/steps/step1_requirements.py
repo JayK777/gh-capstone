@@ -6,7 +6,60 @@ from datetime import date
 
 from src.pipeline.jira_client import JiraStory
 
-__all__ = ["generate"]
+__all__ = ["generate", "generate_clarifying_questions"]
+
+_MAX_QUESTIONS = 5
+
+
+def generate_clarifying_questions(story: JiraStory) -> list[str]:
+    """
+    Analyse a JiraStory and return up to 5 targeted clarifying questions.
+    Returns an empty list if the story is sufficiently detailed.
+    """
+    questions: list[str] = []
+
+    # Vague or very short description
+    if len(story.description.split()) < 30:
+        questions.append(
+            f"The description for {story.id} is brief. Can you elaborate on the "
+            "expected user journey and any edge cases to consider?"
+        )
+
+    # No or very few acceptance criteria
+    if len(story.acceptance_criteria) < 2:
+        questions.append(
+            "Only one or no acceptance criterion was found. "
+            "What additional scenarios (error states, edge cases) should the solution handle?"
+        )
+
+    # Story points missing or suspiciously large
+    if story.story_points == 0:
+        questions.append(
+            "No story points are assigned. What is the estimated complexity "
+            "of this story, and are there sub-tasks that should be broken out?"
+        )
+    elif story.story_points > 8:
+        questions.append(
+            f"This story is estimated at {story.story_points} points, which is large. "
+            "Should it be split into smaller stories before implementation begins?"
+        )
+
+    # No labels / missing categorisation
+    if not story.labels:
+        questions.append(
+            "No labels are attached to the story. Which functional area or service "
+            "does this change affect (e.g. auth, notifications, data-layer)?"
+        )
+
+    # Non-functional requirements missing
+    desc_lower = story.description.lower()
+    if not any(term in desc_lower for term in ("performance", "security", "timeout", "rate", "limit", "sla")):
+        questions.append(
+            "Are there non-functional requirements (performance SLAs, security constraints, "
+            "rate limits) that should be captured before architecture begins?"
+        )
+
+    return questions[:_MAX_QUESTIONS]
 
 
 def generate(story: JiraStory) -> str:
