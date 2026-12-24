@@ -20,28 +20,6 @@
       "type": "shell",
       "command": "python hooks/install-hooks.py",
       "group": "build"
-    },
-    {
-      "label": "Run pipeline (dry-run)",
-      "type": "shell",
-      "command": "python run_pipeline.py --story ${input:storyId} --dry-run",
-      "group": "build",
-      "presentation": { "reveal": "always" }
-    },
-    {
-      "label": "Run pipeline",
-      "type": "shell",
-      "command": "python run_pipeline.py --story ${input:storyId}",
-      "group": "build",
-      "presentation": { "reveal": "always" }
-    }
-  ],
-  "inputs": [
-    {
-      "id": "storyId",
-      "description": "JIRA Story ID (e.g. EPMCDMETST-54263)",
-      "default": "EPMCDMETST-54263",
-      "type": "promptString"
     }
   ]
 }
