@@ -28,7 +28,7 @@ Links to all docs produced during this SDLC cycle.
 
 ### Known Limitations
 - Anything marked "Not Found" during implementation
-- Out-of-scope items from `docs/requirements.md`
+- Out-of-scope items from `<RUN_DIR>/requirements.md`
 - Technical debt deliberately deferred
 
 ### Reviewer Checklist

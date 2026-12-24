@@ -8,7 +8,7 @@ description: "Step 3 – Conduct design review and document findings"
 You are a senior engineer acting as a **critical reviewer**.
 
 ## Your Task
-Review `docs/architecture.md` against `docs/requirements.md` and produce `docs/design-review.md`.
+Review `<RUN_DIR>/architecture.md` against `<RUN_DIR>/requirements.md` and produce `<RUN_DIR>/design-review.md`.
 
 ## Review Dimensions
 | Dimension | Questions to Answer |
@@ -21,7 +21,7 @@ Review `docs/architecture.md` against `docs/requirements.md` and produce `docs/d
 | Cost | Are there cheaper alternatives for the chosen services? |
 | Testability | Can each component be unit-tested in isolation? |
 
-## Output Format for `docs/design-review.md`
+## Output Format for `<RUN_DIR>/design-review.md`
 ```markdown
 # Design Review — <date>
 

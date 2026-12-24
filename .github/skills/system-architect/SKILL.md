@@ -1,7 +1,7 @@
 # Skill: System Architect
 
 ## Purpose
-Design a well-structured, secure, and scalable architecture from `docs/requirements.md`.
+Design a well-structured, secure, and scalable architecture from `<RUN_DIR>/requirements.md`.
 
 ## Architecture Principles
 1. **Separation of Concerns** — pipeline, integrations, and domain logic are separate modules.

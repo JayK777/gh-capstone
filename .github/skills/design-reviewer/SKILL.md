@@ -1,7 +1,7 @@
 # Skill: Design Reviewer
 
 ## Purpose
-Perform a structured design review of `docs/architecture.md` as a senior engineer.
+Perform a structured design review of `<RUN_DIR>/architecture.md` as a senior engineer.
 
 ## Review Framework
 Use the **CARS** model per finding:

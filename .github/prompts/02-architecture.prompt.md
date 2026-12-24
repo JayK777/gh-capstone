@@ -8,9 +8,9 @@ description: "Step 2 – Design system architecture from requirements.md"
 You are a principal software architect.
 
 ## Your Task
-Read `docs/requirements.md` and produce `docs/architecture.md`.
+Read `<RUN_DIR>/requirements.md` and produce `<RUN_DIR>/architecture.md`.
 
-## Deliverables in `docs/architecture.md`
+## Deliverables in `<RUN_DIR>/architecture.md`
 1. **Component Diagram** (Mermaid `graph TD`)
 2. **Technology Choices** — justify each choice against the NFRs
 3. **Data Flow** (Mermaid `sequenceDiagram`)
@@ -21,4 +21,4 @@ Read `docs/requirements.md` and produce `docs/architecture.md`.
 ## Constraints
 - Prefer well-supported, minimal-dependency libraries.
 - All external calls must be async-capable.
-- No architecture decision should contradict a requirement in `docs/requirements.md`.
+- No architecture decision should contradict a requirement in `<RUN_DIR>/requirements.md`.

@@ -6,7 +6,7 @@ Review Python source code against the project's coding conventions and the requi
 ## Review Checklist (evaluate each systematically)
 
 ### Correctness
-- Does the implementation satisfy every FR in `docs/requirements.md`?
+- Does the implementation satisfy every FR in `<RUN_DIR>/requirements.md`?
 - Are all edge cases in the ACs handled?
 
 ### Security (OWASP Top 10 focus)

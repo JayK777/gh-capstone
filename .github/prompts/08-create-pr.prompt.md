@@ -26,10 +26,10 @@ Generate ALL of the following:
 ...
 
 ## SDLC Artefacts
-- [requirements.md](docs/requirements.md)
-- [architecture.md](docs/architecture.md)
-- [design-review.md](docs/design-review.md)
-- [impl-plan.md](docs/impl-plan.md)
+- [requirements.md](<RUN_DIR>/requirements.md)
+- [architecture.md](<RUN_DIR>/architecture.md)
+- [design-review.md](<RUN_DIR>/design-review.md)
+- [impl-plan.md](<RUN_DIR>/impl-plan.md)
 
 ## Test Evidence
 \`\`\`
@@ -41,8 +41,8 @@ Coverage: XX%
 - ...
 
 ## Reviewer Checklist
-- [ ] Requirements satisfied (see `docs/requirements.md`)
-- [ ] Architecture followed (see `docs/architecture.md`)
+- [ ] Requirements satisfied (see `<RUN_DIR>/requirements.md`)
+- [ ] Architecture followed (see `<RUN_DIR>/architecture.md`)
 - [ ] All tests passing
 - [ ] No secrets in diff
 - [ ] CHANGELOG updated

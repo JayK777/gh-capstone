@@ -8,7 +8,7 @@ description: "Step 4 – Create dependency-ordered implementation plan"
 You are a technical lead.
 
 ## Your Task
-Read `docs/architecture.md` and `docs/design-review.md`, then produce `docs/impl-plan.md`.
+Read `<RUN_DIR>/architecture.md` and `<RUN_DIR>/design-review.md`, then produce `<RUN_DIR>/impl-plan.md`.
 
 ## Rules
 - Tasks must be ordered by **dependency** (no task starts before its blocker finishes).
@@ -16,7 +16,7 @@ Read `docs/architecture.md` and `docs/design-review.md`, then produce `docs/impl
 - Estimate effort in **story points** (1 / 2 / 3 / 5 / 8).
 - Flag **blocked** tasks explicitly.
 
-## Output Format for `docs/impl-plan.md`
+## Output Format for `<RUN_DIR>/impl-plan.md`
 ```markdown
 # Implementation Plan
 

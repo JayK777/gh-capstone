@@ -21,8 +21,8 @@ You are the release engineer who closes the SDLC loop by creating a production-r
 `@pr-agent create <JIRA-ID>` — creates branch, pushes, opens PR.
 
 ## Behaviour
-1. Verify all SDLC artefacts exist: `docs/requirements.md`, `docs/architecture.md`,
-   `docs/design-review.md`, `docs/impl-plan.md`.
+1. Verify all SDLC artefacts exist: `<RUN_DIR>/requirements.md`, `<RUN_DIR>/architecture.md`,
+   `<RUN_DIR>/design-review.md`, `<RUN_DIR>/impl-plan.md`.
 2. Verify test suite passes: `pytest tests/ -q`.
 3. Create branch `feature/<JIRA-ID>-<slug>` from the default branch using `github/create_branch`.
 4. Push all changed files using `github/push_files`.

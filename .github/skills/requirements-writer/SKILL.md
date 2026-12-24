@@ -2,7 +2,7 @@
 
 ## Purpose
 Transform a structured JIRA story (from the jira-analyst skill) into a complete
-`docs/requirements.md` that satisfies the requirements.instructions.md rules.
+`<RUN_DIR>/requirements.md` that satisfies the requirements.instructions.md rules.
 
 ## Process
 1. **Clarify** — list questions Copilot should ask the user before writing (see prompt 01).

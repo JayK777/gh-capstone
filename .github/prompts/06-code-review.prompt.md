@@ -10,7 +10,7 @@ You are a senior peer reviewer. Review **all files changed** in the current work
 ## Review Checklist
 | Area | Question |
 |------|---------|
-| Correctness | Does each component behave as specified in `docs/requirements.md`? |
+| Correctness | Does each component behave as specified in `<RUN_DIR>/requirements.md`? |
 | Security | Are secrets excluded from output? Is user input validated? |
 | Error Handling | Are all API failures, missing files, and empty repos handled gracefully? |
 | Test Coverage | Do tests cover happy path AND edge cases (missing fields, 404, empty)? |

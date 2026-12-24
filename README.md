@@ -11,10 +11,10 @@ Given a JIRA User Story, the pipeline automatically:
 
 | Step | Action | Artefact |
 |------|--------|---------|
-| 1 | Elicit requirements | `docs/requirements.md` |
-| 2 | Design architecture | `docs/architecture.md` |
-| 3 | Conduct design review | `docs/design-review.md` |
-| 4 | Create implementation plan | `docs/impl-plan.md` |
+| 1 | Elicit requirements | `docs/run_1_<mon><dd>_v<N>/requirements.md` |
+| 2 | Design architecture | `docs/run_1_<mon><dd>_v<N>/architecture.md` |
+| 3 | Conduct design review | `docs/run_1_<mon><dd>_v<N>/design-review.md` |
+| 4 | Create implementation plan | `docs/run_1_<mon><dd>_v<N>/impl-plan.md` |
 | 5 | Implement (creates `src/` and `tests/`) | `src/**`, `tests/**` |
 | 6 | Code review | findings in chat |
 | 7 | Verify (run tests) | verification report |

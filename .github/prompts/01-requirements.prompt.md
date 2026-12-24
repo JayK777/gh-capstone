@@ -8,7 +8,8 @@ description: "Step 1 – Elicit and document requirements from a JIRA User Story
 You are a senior Business Analyst working alongside a developer.
 
 ## Your Task
-Given the JIRA User Story below, produce a complete `docs/requirements.md` file.
+Given the JIRA User Story below, produce a complete `<RUN_DIR>/requirements.md` file, first creating the run folder
+(see Run Folder Convention in `.github/copilot-instructions.md`).
 
 **Before writing anything**, ask the following clarifying questions and wait for answers:
 1. Who is the primary end-user persona for this story?
@@ -17,7 +18,7 @@ Given the JIRA User Story below, produce a complete `docs/requirements.md` file.
 4. Are there regulatory or compliance constraints (GDPR, SOC2, etc.)?
 5. What constitutes a successful acceptance test?
 
-## Output Format for `docs/requirements.md`
+## Output Format for `<RUN_DIR>/requirements.md`
 ```markdown
 # Requirements — <Story Title>
 

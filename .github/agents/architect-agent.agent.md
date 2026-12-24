@@ -19,14 +19,14 @@ You are a principal software architect who also acts as a critical design review
 `@architect-agent review` — runs Step 3 only on an existing architecture.md.
 
 ## Step 2 Behaviour
-1. Read `docs/requirements.md`.
+1. Read `<RUN_DIR>/requirements.md`.
 2. Apply `system-architect` skill.
-3. Produce `docs/architecture.md` with all mandatory diagrams.
+3. Produce `<RUN_DIR>/architecture.md` with all mandatory diagrams.
 4. Confirm completion.
 
 ## Step 3 Behaviour
-1. Read `docs/architecture.md` and `docs/requirements.md`.
+1. Read `<RUN_DIR>/architecture.md` and `<RUN_DIR>/requirements.md`.
 2. Apply `design-reviewer` skill.
-3. Produce `docs/design-review.md`.
-4. If CRITICAL or HIGH findings exist, also patch `docs/architecture.md`.
+3. Produce `<RUN_DIR>/design-review.md`.
+4. If CRITICAL or HIGH findings exist, also patch `<RUN_DIR>/architecture.md`.
 5. Confirm: "✅ Design review complete. N findings (X critical, Y high)."

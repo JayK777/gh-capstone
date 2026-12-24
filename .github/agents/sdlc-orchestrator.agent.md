@@ -23,6 +23,12 @@ tools:
 You are the master SDLC orchestrator. When given a JIRA story ID or story text, you
 execute each step in sequence, using the relevant prompt and skill for each phase.
 
+## Run Folder
+All artefacts of one run go into a single `<RUN_DIR>` = `docs/run_1_<mon><dd>_v<N>`
+(for example `docs/run_1_dec24_v1`; a second run the same day is `docs/run_1_dec24_v2`).
+Before Step 1, follow the **Run Folder Convention** in `.github/copilot-instructions.md`
+to pick and create the folder, then reuse it for Steps 1-8 and tell the user its name.
+
 ## Workflow
 
 ```
@@ -32,21 +38,21 @@ INPUT: JIRA Story ID or story text
 Step 1 → invoke .github/prompts/01-requirements.prompt.md
          skill: .github/skills/jira-analyst/SKILL.md
          skill: .github/skills/requirements-writer/SKILL.md
-         output: docs/requirements.md
+         output: <RUN_DIR>/requirements.md  (Step 1 first creates <RUN_DIR>, see Run Folder below)
   │
   ▼
 Step 2 → invoke .github/prompts/02-architecture.prompt.md
          skill: .github/skills/system-architect/SKILL.md
-         output: docs/architecture.md
+         output: <RUN_DIR>/architecture.md
   │
   ▼
 Step 3 → invoke .github/prompts/03-design-review.prompt.md
          skill: .github/skills/design-reviewer/SKILL.md
-         output: docs/design-review.md (+ update docs/architecture.md if needed)
+         output: <RUN_DIR>/design-review.md (+ update <RUN_DIR>/architecture.md if needed)
   │
   ▼
 Step 4 → invoke .github/prompts/04-impl-plan.prompt.md
-         output: docs/impl-plan.md
+         output: <RUN_DIR>/impl-plan.md
   │
   ▼
 Step 5 → invoke .github/prompts/05-implementation.prompt.md
@@ -60,7 +66,7 @@ Step 6 → invoke .github/prompts/06-code-review.prompt.md
   │
   ▼
 Step 7 → invoke .github/prompts/07-verify.prompt.md
-         output: tests/ passing; verification report in docs/design-review.md
+         output: tests/ passing; verification report in <RUN_DIR>/design-review.md
   │
   ▼
 Step 8 → invoke .github/prompts/08-create-pr.prompt.md
