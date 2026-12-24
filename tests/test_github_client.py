@@ -43,6 +43,38 @@ def test_ac_06_create_pull_request_returns_pr() -> None:
     assert "pull/7" in pr.url
 
 
+def _http_client(**methods: MagicMock) -> MagicMock:
+    client = MagicMock()
+    client.__enter__ = MagicMock(return_value=client)
+    client.__exit__ = MagicMock(return_value=False)
+    for name, resp in methods.items():
+        getattr(client, name).return_value = resp
+    return client
+
+
+def test_get_pull_request_diff_requests_diff_media_type() -> None:
+    resp = MagicMock(status_code=200, text="diff --git a/x b/x")
+    client = _http_client(get=resp)
+    with patch("httpx.Client", return_value=client):
+        diff = GitHubClient().get_pull_request_diff(12)
+    assert diff.startswith("diff --git")
+    assert client.get.call_args.kwargs["headers"]["Accept"] == "application/vnd.github.diff"
+    assert client.get.call_args.args[0].endswith("/pulls/12")
+
+
+def test_issue_comment_methods_use_expected_endpoints() -> None:
+    resp = MagicMock(status_code=200)
+    resp.json.return_value = [{"id": 1}]
+    client = _http_client(get=resp, post=resp, patch=resp)
+    with patch("httpx.Client", return_value=client):
+        gh = GitHubClient()
+        assert gh.list_issue_comments(3) == [{"id": 1}]
+        gh.create_issue_comment(3, "hi")
+        gh.update_issue_comment(9, "edit")
+    assert client.post.call_args.args[0].endswith("/issues/3/comments")
+    assert client.patch.call_args.args[0].endswith("/issues/comments/9")
+
+
 def test_pull_request_str() -> None:
     pr = PullRequest({"number": 1, "html_url": "https://github.com/x/y/pull/1", "title": "Hi", "state": "open"})
     assert "PR #1" in str(pr)

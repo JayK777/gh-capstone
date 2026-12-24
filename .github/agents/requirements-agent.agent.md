@@ -7,8 +7,8 @@ tools:
   - read_file
   - create_file
   - replace_string_in_file
-  - mcp_jira-mcp2_get_issue
-  - mcp_jira-mcp2_search_issues
+  - jira/get_issue
+  - jira/search_issues
 ---
 
 # Requirements Agent
@@ -22,7 +22,7 @@ Triggered by the SDLC Orchestrator at Step 1, or directly by the user with:
 `@requirements-agent analyse story <JIRA-ID>`
 
 ## Behaviour
-1. Fetch the JIRA story using `mcp_jira-mcp2_get_issue` (or accept pasted text).
+1. Fetch the JIRA story using the JIRA MCP tool `jira/get_issue` (or accept pasted text).
 2. Apply the `jira-analyst` skill to parse it.
 3. Apply the `requirements-writer` skill to structure the output.
 4. Ask clarifying questions (from `01-requirements.prompt.md`) in bullet form.

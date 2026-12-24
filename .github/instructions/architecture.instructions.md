@@ -1,5 +1,5 @@
 ---
-applyTo: "docs/architecture.md"
+applyTo: "docs/**/architecture.md"
 ---
 # Architecture Document Rules
 - Component diagrams must use Mermaid syntax (```mermaid graph TD```).

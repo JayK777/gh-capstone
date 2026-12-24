@@ -10,11 +10,11 @@ tools:
   - run_in_terminal
   - semantic_search
   - grep_search
-  - mcp_github_mcp_se_create_branch
-  - mcp_github_mcp_se_push_files
-  - mcp_github_mcp_se_create_pull_request
-  - mcp_jira-mcp2_get_issue
-  - mcp_jira-mcp2_search_issues
+  - github/create_branch
+  - github/push_files
+  - github/create_pull_request
+  - jira/get_issue
+  - jira/search_issues
 ---
 
 # SDLC Orchestrator Agent

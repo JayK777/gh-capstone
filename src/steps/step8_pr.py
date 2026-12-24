@@ -34,6 +34,18 @@ def collect_files(
     return collected
 
 
+def _extract_test_evidence(docs_root: Path) -> str:
+    """Return the Verification Report from design-review.md, or a note if it is missing."""
+    review = docs_root / "design-review.md"
+    if not review.exists():
+        return "_Verification report not found — run step 7 (verify) first._"
+    text = review.read_text(encoding="utf-8")
+    marker = "## Verification Report"
+    if marker not in text:
+        return "_Verification report not found — run step 7 (verify) first._"
+    return text.split(marker, 1)[1].strip()[-2500:]
+
+
 def build_pr_body(
     story: JiraStory,
     docs_root: Path,
@@ -46,6 +58,8 @@ def build_pr_body(
     )
     extra = f"... and {len(files_pushed) - 20} more files" if len(files_pushed) > 20 else ""
 
+    docs_path = docs_root.as_posix()
+    test_evidence = _extract_test_evidence(docs_root)
     return f"""## Summary
 
 This PR implements the user story **{story.id}: {story.title}** through a fully
@@ -62,15 +76,16 @@ structured prompts, skills, and instructions defined in this repository.
 
 ## SDLC Artefacts
 
-- [requirements.md](docs/requirements.md) — Functional & non-functional requirements
-- [architecture.md](docs/architecture.md) — System design and component diagrams
-- [design-review.md](docs/design-review.md) — Design review findings and verification report
-- [impl-plan.md](docs/impl-plan.md) — Dependency-ordered implementation plan
+- [requirements.md]({docs_path}/requirements.md) — Functional & non-functional requirements
+- [architecture.md]({docs_path}/architecture.md) — System design and component diagrams
+- [design-review.md]({docs_path}/design-review.md) — Design review findings and verification report
+- [impl-plan.md]({docs_path}/impl-plan.md) — Dependency-ordered implementation plan
 
 ## Test Evidence
 
-See the **Verification Report** section in [docs/design-review.md](docs/design-review.md)
-for the full pytest output and coverage percentage.
+{test_evidence}
+
+Full output: [{docs_path}/design-review.md]({docs_path}/design-review.md) (Verification Report section).
 
 ## Known Limitations
 
@@ -80,9 +95,9 @@ for the full pytest output and coverage percentage.
 
 ## Reviewer Checklist
 
-- [ ] Requirements satisfied (see `docs/requirements.md`)
-- [ ] Architecture followed (see `docs/architecture.md`)
-- [ ] Design review findings addressed (see `docs/design-review.md`)
+- [ ] Requirements satisfied (see `{docs_path}/requirements.md`)
+- [ ] Architecture followed (see `{docs_path}/architecture.md`)
+- [ ] Design review findings addressed (see `{docs_path}/design-review.md`)
 - [ ] All tests passing (see Verification Report)
 - [ ] No secrets in diff (`git log --diff-filter=A -p | grep -i 'secret\\|password\\|token'`)
 - [ ] CHANGELOG updated

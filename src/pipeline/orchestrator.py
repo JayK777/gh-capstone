@@ -14,9 +14,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from src.pipeline.diff_analyzer import analyze_diff
 from src.pipeline.doc_generator import sync_docs
+from src.pipeline.doc_suggester import suggest_docs
 from src.pipeline.github_client import GitHubClient, PullRequest
 from src.pipeline.jira_client import JiraClient, JiraStory
+from src.pipeline.pr_commenter import post_comment, redact, render_comment
 from src.pipeline.utils import ensure_dir, read_doc, write_doc
 from src.steps import (
     step1_requirements,
@@ -64,10 +67,17 @@ class SDLCOrchestrator:
 
     def __init__(self, config: PipelineConfig) -> None:
         self.config = config
-        self._jira = JiraClient()
+        self._jira_client: JiraClient | None = None
         self._github: GitHubClient | None = None if config.dry_run else GitHubClient()
         self.story: JiraStory | None = None
         self.pr_url: str | None = None
+
+    @property
+    def _jira(self) -> JiraClient:
+        """Create the JIRA client on first use so PR-comment runs need no JIRA credentials."""
+        if self._jira_client is None:
+            self._jira_client = JiraClient()
+        return self._jira_client
 
     # ── public API ────────────────────────────────────────────────────────────
 
@@ -93,12 +103,47 @@ class SDLCOrchestrator:
         handler()
         log.info("✔ Step complete: %s", step_name)
 
+    # ── PR documentation sync (diff-based) ────────────────────────────────────
+
+    def sync_pr_docs(self, pr_number: int | None = None, diff_file: Path | None = None) -> str:
+        """Analyse a PR diff and post (or, in dry-run, return) the documentation-sync comment."""
+        if diff_file is not None:
+            diff = diff_file.read_text(encoding="utf-8")
+        elif pr_number is not None:
+            diff = (self._github or GitHubClient()).get_pull_request_diff(pr_number)
+        else:
+            raise ValueError("Provide a PR number or a diff file.")
+
+        changes = analyze_diff(diff)
+        body = render_comment(changes, suggest_docs(changes))
+        log.info("Detected %d documentation-relevant change(s)", len(changes))
+        if self.config.dry_run or pr_number is None:
+            return redact(body)
+        assert self._github is not None
+        return f"{post_comment(self._github, pr_number, body)} comment on PR #{pr_number}"
+
     # ── step handlers ─────────────────────────────────────────────────────────
 
     def _run_requirements(self) -> None:
         self.story = self._jira.get_story(self.config.jira_story_id)
+        questions = step1_requirements.generate_clarifying_questions(self.story)
+        if questions:
+            self._handle_clarifications(questions)
         content = step1_requirements.generate(self.story)
         write_doc(self.config.docs_root, "requirements.md", content)
+
+    def _handle_clarifications(self, questions: list[str]) -> None:
+        """Log or interactively present clarifying questions before writing requirements."""
+        if self.config.interactive:
+            print("\n── Clarifying Questions ──────────────────────────────────────")
+            for i, q in enumerate(questions, 1):
+                print(f"  Q{i}: {q}")
+            print("─────────────────────────────────────────────────────────────")
+            input("Review the questions above, then press Enter to continue...")
+        else:
+            log.info("Clarifying questions for %s:", self.config.jira_story_id)
+            for i, q in enumerate(questions, 1):
+                log.info("  Q%d: %s", i, q)
 
     def _run_architecture(self) -> None:
         reqs = read_doc(self.config.docs_root, "requirements.md")
@@ -137,10 +182,11 @@ class SDLCOrchestrator:
             return
 
         assert self._github is not None
-        assert self.story is not None
+        if self.story is None:
+            self.story = self._jira.get_story(self.config.jira_story_id)
 
         branch_name = step8_pr.make_branch_name(self.config.jira_story_id, self.story.title)
-        base_sha = self._github.get_default_branch_sha()
+        base_branch, base_sha = self._github.get_default_branch()
         self._github.create_branch(branch_name, base_sha)
 
         files_to_push = step8_pr.collect_files(self.config.docs_root, self.config.src_root)
@@ -162,6 +208,6 @@ class SDLCOrchestrator:
             title=pr_title,
             body=pr_body,
             head_branch=branch_name,
-            base_branch=self.config.base_branch,
+            base_branch=base_branch,
         )
         self.pr_url = pr.url

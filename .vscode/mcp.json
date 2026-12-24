@@ -1,0 +1,29 @@
+{
+  "servers": {
+    "jira": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@rokealvo/jira-mcp"],
+      "env": {
+        "JIRA_BASE_URL": "${input:jira_base_url}",
+        "JIRA_TYPE": "server",
+        "JIRA_AUTH_TYPE": "bearer",
+        "JIRA_USER_EMAIL": "${input:jira_email}",
+        "JIRA_API_TOKEN": "${input:jira_pat}"
+      }
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:github_pat}"
+      }
+    }
+  },
+  "inputs": [
+    { "type": "promptString", "id": "jira_base_url", "description": "JIRA base URL (e.g. https://jiraeu.epam.com)" },
+    { "type": "promptString", "id": "jira_email", "description": "JIRA login email" },
+    { "type": "promptString", "id": "jira_pat", "description": "JIRA personal access token", "password": true },
+    { "type": "promptString", "id": "github_pat", "description": "GitHub personal access token", "password": true }
+  ]
+}

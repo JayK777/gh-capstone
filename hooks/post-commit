@@ -9,7 +9,9 @@ from pathlib import Path
 
 def get_last_commit_info() -> tuple[str, str, str]:
     def git(*args: str) -> str:
-        return subprocess.check_output(["git"] + list(args), text=True).strip()
+        return subprocess.check_output(
+            ["git"] + list(args), text=True, encoding="utf-8", errors="replace"
+        ).strip()
 
     sha = git("log", "-1", "--format=%h")
     msg = git("log", "-1", "--format=%s")
@@ -25,17 +27,18 @@ def update_changelog(sha: str, msg: str, author: str) -> None:
     if not changelog.exists():
         changelog.write_text("# Changelog\n\n## Unreleased\n\n")
 
-    content = changelog.read_text()
+    content = changelog.read_text(encoding="utf-8")
     if "## Unreleased" not in content:
         content = content + "\n## Unreleased\n\n"
 
     # Insert entry after "## Unreleased" header
     content = content.replace("## Unreleased\n\n", f"## Unreleased\n\n{entry}")
-    changelog.write_text(content)
+    changelog.write_text(content, encoding="utf-8")
     print(f"📝 CHANGELOG updated: {entry.strip()}")
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     try:
         sha, msg, author = get_last_commit_info()
         update_changelog(sha, msg, author)

@@ -1,5 +1,5 @@
 ---
-applyTo: "docs/requirements.md"
+applyTo: "docs/**/requirements.md"
 ---
 # Requirements Document Rules
 - Always include a User Story section with the original verbatim text.

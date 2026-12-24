@@ -14,11 +14,30 @@ from src.pipeline.jira_client import JiraClient, JiraStory, _extract_ac, _map_pr
 
 def test_jira_story_parses_fields(sample_jira_raw: dict) -> None:
     story = JiraStory(sample_jira_raw)
-    assert story.id == "DOCS-42"
+    assert story.id == "EPMCDMETST-54263"
     assert story.title == "Automate documentation sync"
     assert story.priority == "P1"
     assert story.story_points == 5
     assert "automation" in story.labels
+
+
+def test_jira_story_parses_wiki_fc_nf_requirements() -> None:
+    description = (
+        "h2. Acceptance Criteria\n"
+        "h3. Functional Requirements\n"
+        "* *FC-1*: Scan PR diffs:\n"
+        "** New functions\n"
+        "* *FC-2*: Suggest doc updates\n"
+        "h3. Non-Functional Requirements\n"
+        "* *NF-1*: Finish within 5 seconds\n"
+    )
+    raw = {"key": "X-2", "fields": {"summary": "T", "description": description}}
+    story = JiraStory(raw)
+    assert [k for k, _, _ in story.functional_requirements] == ["FC-1", "FC-2"]
+    assert story.functional_requirements[0][2] == ["New functions"]
+    assert [k for k, _, _ in story.non_functional_requirements] == ["NF-1"]
+    assert story.acceptance_criteria[0].startswith("FC-1:")
+    assert "h2." not in story.description
 
 
 def test_jira_story_defaults_on_none() -> None:
@@ -77,9 +96,9 @@ def test_ac_01_jira_client_get_story_success(sample_jira_raw: dict) -> None:
         mock_client_cls.return_value = mock_client
 
         client = JiraClient()
-        story = client.get_story("DOCS-42")
+        story = client.get_story("EPMCDMETST-54263")
 
-    assert story.id == "DOCS-42"
+    assert story.id == "EPMCDMETST-54263"
 
 
 def test_jira_client_get_story_404() -> None:

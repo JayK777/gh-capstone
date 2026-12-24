@@ -29,6 +29,29 @@ def test_step1_generate(sample_jira_raw: dict) -> None:
     assert story.id in md
 
 
+def test_step1_uses_story_defined_requirements() -> None:
+    raw = {
+        "key": "X-3",
+        "fields": {"summary": "T", "description": "* *FC-1*: Detect new functions\n* *NF-1*: Be fast"},
+    }
+    md = step1_requirements.generate(JiraStory(raw))
+    assert "- FC-1: Detect new functions" in md
+    assert "- NF-1: Be fast" in md
+    assert "FR-01" not in md
+
+
+def test_ac_08_pr_body_has_all_required_sections(sample_jira_raw: dict, tmp_path: Path) -> None:
+    body = step8_pr.build_pr_body(JiraStory(sample_jira_raw), tmp_path, [("a.py", "x")])
+    for section in ("## Summary", "## Changes Made", "## Test Evidence", "## Known Limitations", "## Reviewer Checklist"):
+        assert section in body
+
+
+def test_step8_pr_body_includes_test_evidence(sample_jira_raw: dict, tmp_path: Path) -> None:
+    (tmp_path / "design-review.md").write_text("# R\n\n## Verification Report\n\n37 passed\n", encoding="utf-8")
+    body = step8_pr.build_pr_body(JiraStory(sample_jira_raw), tmp_path, [])
+    assert "37 passed" in body
+
+
 # ── Step 2 ────────────────────────────────────────────────────────────────────
 
 def test_step2_generate() -> None:
@@ -103,8 +126,8 @@ def test_step7_append_report() -> None:
 # ── Step 8 ────────────────────────────────────────────────────────────────────
 
 def test_step8_make_branch_name() -> None:
-    name = step8_pr.make_branch_name("DOCS-42", "Automate docs sync feature")
-    assert name.startswith("feature/docs-42-")
+    name = step8_pr.make_branch_name("EPMCDMETST-54263", "Automate docs sync feature")
+    assert name.startswith("feature/epmcdmetst-54263-")
     assert " " not in name
 
 

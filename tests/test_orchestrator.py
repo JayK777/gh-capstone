@@ -12,7 +12,7 @@ from src.pipeline.orchestrator import PipelineConfig, SDLCOrchestrator
 
 def _make_fake_story() -> MagicMock:
     story = MagicMock()
-    story.id = "DOCS-42"
+    story.id = "EPMCDMETST-54263"
     story.title = "Automate documentation sync"
     story.description = "Given a source file When run Then docs updated."
     story.acceptance_criteria = ["Given a source file When run Then docs updated."]
@@ -34,7 +34,7 @@ def test_dry_run_pipeline(tmp_path: Path) -> None:
     (src / "sample.py").write_text('"""Sample."""\n\ndef hello() -> str:\n    """Hi."""\n    return "hi"\n')
 
     config = PipelineConfig(
-        jira_story_id="DOCS-42",
+        jira_story_id="EPMCDMETST-54263",
         repo_root=tmp_path,
         docs_root=docs,
         src_root=src,

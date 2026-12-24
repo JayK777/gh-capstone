@@ -25,9 +25,9 @@ BLOCKED_PATTERNS = [
 def get_staged_diff() -> str:
     result = subprocess.run(
         ["git", "diff", "--cached", "--unified=0"],
-        capture_output=True, text=True
+        capture_output=True, text=True, encoding="utf-8", errors="replace"
     )
-    return result.stdout
+    return result.stdout or ""
 
 
 def check_for_secrets(diff: str) -> list[str]:
@@ -41,18 +41,28 @@ def check_for_secrets(diff: str) -> list[str]:
     return findings
 
 
+_STRING_RE = re.compile(r"(\"|')(?:\\.|(?!\1).)*\1")
+
+
+def _strip_strings_and_comments(code: str) -> str:
+    """Remove string literals and trailing comments so text inside them is not flagged."""
+    return _STRING_RE.sub('""', code).split("#", 1)[0]
+
+
 def check_for_blocked_patterns(diff: str) -> list[str]:
     findings = []
     for i, line in enumerate(diff.splitlines(), 1):
         if not line.startswith("+") or line.startswith("+++"):
             continue
+        code = _strip_strings_and_comments(line[1:])
         for pattern, label in BLOCKED_PATTERNS:
-            if pattern.search(line):
+            if pattern.search(code):
                 findings.append(f"  Line {i}: {label} → {line.strip()[:80]}")
     return findings
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     diff = get_staged_diff()
     secret_issues = check_for_secrets(diff)
     code_issues = check_for_blocked_patterns(diff)

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agentic SDLC Pipeline - Demo Steps</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;color:#222;line-height:1.5}
+  h1{color:#0b5fff} h2{margin-top:26px}
+  code,pre{background:#f3f4f6;border-radius:4px;padding:2px 6px}
+  pre{padding:10px;overflow:auto}
+  .note{background:#fff8e1;border-left:4px solid #f5a623;padding:8px 12px}
+</style>
+</head>
+<body>
+<h1>Agentic SDLC Pipeline - Demo</h1>
+<p><b>Story:</b> EPMCDMETST-54263 - Auto-Sync Documentation When Code Changes<br>
+<b>Flow:</b> JIRA story &rarr; 8 SDLC steps &rarr; GitHub Pull Request, driven by Copilot agents, prompts, instructions, skills and hooks.</p>
+
+<h2>1. Show the Copilot assets (1 min)</h2>
+<p>In <code>.github/</code>: <code>copilot-instructions.md</code>, <code>agents/</code> (5), <code>prompts/</code> (8, one per step), <code>instructions/</code>, <code>skills/</code>, <code>workflows/</code>. Also <code>hooks/</code> (pre-commit, post-commit).</p>
+
+<h2>2. Run the tests</h2>
+<pre>python -m pytest tests/ -q --cov=src</pre>
+<p>Expected: 59 passed, coverage &ge; 80%.</p>
+
+<h2>3. Dry run (no PR created)</h2>
+<pre>python run_pipeline.py --story EPMCDMETST-54263 --dry-run --run v2</pre>
+<p>Open <code>docs/run_v2/</code>: <code>requirements.md</code>, <code>architecture.md</code>, <code>design-review.md</code> (with verification report), <code>impl-plan.md</code>, <code>api/</code>. The agent-driven run is in <code>docs/run_v1/</code>.</p>
+
+<h2>4. Documentation sync on a PR (the story's feature)</h2>
+<pre>python run_pipeline.py --diff-file sample.diff --dry-run</pre>
+<p>Prints the PR comment: detected functions, endpoints, config and breaking changes, plus suggested doc updates with checkboxes. On a real PR: <code>python run_pipeline.py --pr &lt;number&gt;</code> (also runs in GitHub Actions).</p>
+
+<h2>5. Live run - creates the PR</h2>
+<pre>python run_pipeline.py --story EPMCDMETST-54263</pre>
+<p>Open the printed PR URL: Summary, Changes Made, Test Evidence, Known Limitations, Reviewer Checklist.</p>
+<p><i>Note: re-running for the same story fails because the PR already exists. Close the PR and delete its branch first.</i></p>
+
+<h2>6. Run from Copilot Chat (MCP)</h2>
+<pre>@sdlc-orchestrator  JIRA Story: EPMCDMETST-54263</pre>
+<p>Uses the JIRA and GitHub MCP servers from <code>.vscode/mcp.json</code>. Pauses for your approval after steps 1, 3 and 6.</p>
+
+<h2>7. Hooks</h2>
+<p>Commit any change: pre-commit blocks secrets, post-commit adds a <code>CHANGELOG.md</code> entry.</p>
+
+<div class="note"><b>Before the demo:</b> <code>.env</code> must have valid JIRA_* and GITHUB_* values (JIRA is needed even for dry run).</div>
+</body>
+</html>

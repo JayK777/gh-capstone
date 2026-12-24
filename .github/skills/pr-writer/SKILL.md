@@ -6,7 +6,7 @@ to quickly understand, test, and merge the change.
 
 ## PR Title Format
 `[<JIRA-ID>] <imperative-verb> <concise description>`
-Example: `[DOCS-42] Add automated documentation sync pipeline`
+Example: `[EPMCDMETST-54263] Auto-Sync Documentation When Code Changes`
 
 ## Required Sections (never omit any)
 

@@ -17,6 +17,7 @@ HOOK_FILES = ["pre-commit", "post-commit"]
 
 
 def install() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
     if not HOOKS_DST.exists():
         print("❌ .git/hooks directory not found. Are you in a git repo?")
         sys.exit(1)

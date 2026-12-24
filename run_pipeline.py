@@ -33,7 +33,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Agentic SDLC Pipeline: JIRA story → GitHub PR"
     )
-    parser.add_argument("--story", required=True, help="JIRA issue key (e.g. PROJ-42)")
+    parser.add_argument("--story", help="JIRA issue key (e.g. PROJ-42); required unless --pr/--diff-file")
     parser.add_argument(
         "--step",
         choices=SDLCOrchestrator.STEPS,
@@ -49,16 +49,29 @@ def parse_args() -> argparse.Namespace:
         default="main",
         help="Target branch for the PR (default: main)",
     )
+    parser.add_argument(
+        "--pr", type=int, help="Analyse this PR's diff and post the documentation-sync comment"
+    )
+    parser.add_argument(
+        "--diff-file", type=Path, help="Analyse a local unified-diff file (offline demo); prints the comment"
+    )
+    parser.add_argument(
+        "--run", help="Write artefacts to docs/run_<RUN> (e.g. --run v2) instead of docs/<story>"
+    )
     return parser.parse_args()
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     args = parse_args()
+    if not (args.story or args.pr or args.diff_file):
+        print("error: --story is required unless --pr or --diff-file is given", file=sys.stderr)
+        return 2
 
     config = PipelineConfig(
-        jira_story_id=args.story,
+        jira_story_id=args.story or "doc-sync",
         repo_root=Path("."),
-        docs_root=Path("docs"),
+        docs_root=Path("docs") / (f"run_{args.run}" if args.run else args.story or "doc-sync"),
         src_root=Path("src"),
         tests_root=Path("tests"),
         base_branch=args.base_branch,
@@ -68,7 +81,9 @@ def main() -> int:
 
     orchestrator = SDLCOrchestrator(config)
 
-    if args.step:
+    if args.pr or args.diff_file:
+        print(orchestrator.sync_pr_docs(args.pr, args.diff_file))
+    elif args.step:
         orchestrator.run_step(args.step)
         print(f"✅ Step '{args.step}' complete.")
     else:

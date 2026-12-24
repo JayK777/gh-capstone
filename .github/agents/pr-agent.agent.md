@@ -6,10 +6,10 @@ description: >
 tools:
   - read_file
   - run_in_terminal
-  - mcp_github_mcp_se_create_branch
-  - mcp_github_mcp_se_push_files
-  - mcp_github_mcp_se_create_pull_request
-  - mcp_github_mcp_se_get_me
+  - github/create_branch
+  - github/push_files
+  - github/create_pull_request
+  - github/get_me
 ---
 
 # PR Agent
@@ -24,10 +24,10 @@ You are the release engineer who closes the SDLC loop by creating a production-r
 1. Verify all SDLC artefacts exist: `docs/requirements.md`, `docs/architecture.md`,
    `docs/design-review.md`, `docs/impl-plan.md`.
 2. Verify test suite passes: `pytest tests/ -q`.
-3. Create branch `feature/<JIRA-ID>-<slug>` from `main`.
-4. Commit and push all changed files.
+3. Create branch `feature/<JIRA-ID>-<slug>` from the default branch using `github/create_branch`.
+4. Push all changed files using `github/push_files`.
 5. Apply `pr-writer` skill to compose PR description.
-6. Open PR via GitHub API.
+6. Open PR using `github/create_pull_request`.
 7. Return the PR URL to the user.
 
 ## Failure Modes

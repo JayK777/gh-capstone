@@ -39,8 +39,8 @@
   "inputs": [
     {
       "id": "storyId",
-      "description": "JIRA Story ID (e.g. DOCS-42)",
-      "default": "DOCS-42",
+      "description": "JIRA Story ID (e.g. EPMCDMETST-54263)",
+      "default": "EPMCDMETST-54263",
       "type": "promptString"
     }
   ]

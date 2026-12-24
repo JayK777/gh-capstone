@@ -49,7 +49,7 @@ def hello(name: str) -> str:
 def sample_jira_raw() -> dict:
     """A minimal raw JIRA issue dict."""
     return {
-        "key": "DOCS-42",
+        "key": "EPMCDMETST-54263",
         "fields": {
             "summary": "Automate documentation sync",
             "description": {

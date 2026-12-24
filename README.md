@@ -47,13 +47,20 @@ cp .env.example .env
 # Edit .env with your JIRA and GitHub credentials
 
 # 4. Run the full pipeline
-python run_pipeline.py --story DOCS-42
+python run_pipeline.py --story EPMCDMETST-54263
 
 # 5. Dry run (no GitHub API calls)
-python run_pipeline.py --story DOCS-42 --dry-run
+python run_pipeline.py --story EPMCDMETST-54263 --dry-run
+
+# 7. Documentation-sync comment on a PR (diff-based)
+python run_pipeline.py --pr 12              # analyse PR #12 and post/update the comment
+python run_pipeline.py --diff-file my.diff --dry-run   # offline: print the comment
+
+# 8. Keep each test run in its own folder (docs/run_v2/...)
+python run_pipeline.py --story EPMCDMETST-54263 --dry-run --run v2
 
 # 6. Run a single step
-python run_pipeline.py --story DOCS-42 --step requirements
+python run_pipeline.py --story EPMCDMETST-54263 --step requirements
 ```
 
 ## Using with GitHub Copilot Chat
@@ -62,15 +69,22 @@ python run_pipeline.py --story DOCS-42 --step requirements
 Open GitHub Copilot Chat in VS Code and use the **SDLC Orchestrator** agent:
 
 ```
-@sdlc-orchestrator  JIRA Story: DOCS-42 — As a developer, I want automated doc sync...
+@sdlc-orchestrator  JIRA Story: EPMCDMETST-54263 — Auto-Sync Documentation When Code Changes
 ```
+
+### MCP integration
+In Copilot Chat the agents use MCP servers defined in `.vscode/mcp.json` — **JIRA**
+(`jira/get_issue`) to read the story and **GitHub** (`github/create_branch`,
+`github/push_files`, `github/create_pull_request`) to open the PR. VS Code prompts for the
+tokens on first use; nothing is stored in the repo. `run_pipeline.py` (CLI/CI) uses the REST
+clients with credentials from `.env` instead, because MCP tools only exist inside a chat session.
 
 ### Run a single step
 ```
-@requirements-agent analyse story DOCS-42
+@requirements-agent analyse story EPMCDMETST-54263
 @architect-agent design
 @reviewer-agent review
-@pr-agent create DOCS-42
+@pr-agent create EPMCDMETST-54263
 ```
 
 ### Use a prompt directly
@@ -121,7 +135,7 @@ gh-capstone/
 pytest tests/ -v --cov=src --cov-report=term-missing
 ```
 
-Target: **≥ 80% coverage**, all 24 tests green.
+Target: **≥ 80% coverage**, all tests green.
 
 ## License
 
